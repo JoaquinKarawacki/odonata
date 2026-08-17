@@ -56,9 +56,6 @@ export function Footer() {
             <Link href="/mis-turnos" className="transition-colors hover:text-burgundy-400">
               Mis turnos
             </Link>
-            <Link href="/admin" className="transition-colors hover:text-burgundy-400">
-              Panel
-            </Link>
           </div>
         </div>
       </div>

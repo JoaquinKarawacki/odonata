@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* fondos crema / marfil cálidos — superficie base y sus elevaciones */
+  --color-cream-50: #faf8f2;
+  --color-cream-100: #f5f1e6;
+  --color-cream-200: #ece4d2;
+  --color-cream-300: #e1d6bd;
+
+  /* sage-crema suave — superficies secundarias y chips de íconos */
+  --color-blush-50: #eee9db;
+  --color-blush-100: #e4ddc7;
+  --color-blush-200: #d6cdad;
+  --color-blush-300: #c2b791;
+  --color-blush-400: #a89c76;
+  --color-blush-500: #837755;
+
+  /* verde salvia (primario) — acento principal de marca */
+  --color-burgundy-300: #a9ad8d;
+  --color-burgundy-400: #7c8163;
+  --color-burgundy-500: #666b4c;
+  --color-burgundy-600: #4f5339;
+  --color-burgundy-700: #363a26;
+
+  /* bronce / tostado — línea premium, sellos y acentos */
+  --color-gold-300: #e0c9a0;
+  --color-gold-400: #c9a26b;
+  --color-gold-500: #a9793f;
+  --color-gold-600: #7d5a30;
+
+  /* texto gris-verde oscuro sobre el fondo claro */
+  --color-ink-500: #5c5c50;
+  --color-ink-700: #33352a;
+  --color-ink-900: #1c1d16;
+
+  --background: var(--color-cream-100);
+  --foreground: var(--color-ink-700);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@theme inline {
+  --color-cream-50: var(--color-cream-50);
+  --color-cream-100: var(--color-cream-100);
+  --color-cream-200: var(--color-cream-200);
+  --color-cream-300: var(--color-cream-300);
+
+  --color-blush-50: var(--color-blush-50);
+  --color-blush-100: var(--color-blush-100);
+  --color-blush-200: var(--color-blush-200);
+  --color-blush-300: var(--color-blush-300);
+  --color-blush-400: var(--color-blush-400);
+  --color-blush-500: var(--color-blush-500);
+
+  --color-burgundy-300: var(--color-burgundy-300);
+  --color-burgundy-400: var(--color-burgundy-400);
+  --color-burgundy-500: var(--color-burgundy-500);
+  --color-burgundy-600: var(--color-burgundy-600);
+  --color-burgundy-700: var(--color-burgundy-700);
+
+  --color-gold-300: var(--color-gold-300);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+
+  --color-ink-500: var(--color-ink-500);
+  --color-ink-700: var(--color-ink-700);
+  --color-ink-900: var(--color-ink-900);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer utilities {
+  .text-shadow-soft {
+    text-shadow: 0 1px 16px rgba(110, 88, 68, 0.2);
+  }
+
+  .bg-noise {
+    position: relative;
+  }
+
+  .bg-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}

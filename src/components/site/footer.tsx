@@ -53,8 +53,8 @@ export function Footer() {
         <div className="mt-12 flex flex-col-reverse items-center justify-between gap-4 border-t border-ink-700/[0.06] pt-6 text-xs text-ink-700/40 sm:flex-row">
           <p>© {new Date().getFullYear()} Odonata Estética Facial y Corporal.</p>
           <div className="flex items-center gap-5">
-            <Link href="/mis-turnos" className="transition-colors hover:text-burgundy-400">
-              Mis turnos
+            <Link href="/admin" className="transition-colors hover:text-burgundy-400">
+              Panel Administrador
             </Link>
           </div>
         </div>
